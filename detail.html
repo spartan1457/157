@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>水杯详情页</title>
+       <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <h1>高颜值水杯 - 详情页</h1>
+    <p>价格：99元 | 材质：食品级塑料 | 容量：500ml</p>
+     <img src="images/1.jpg" alt="图片1" width="800
+     ">
+      <table border="1" cellpadding="10" width="400">
+        <tr>
+            <th>容量</th>
+            <th>原价</th>
+            <th>折扣价</th>
+            <th>库存</th>
+        </tr>
+        <tr>
+            <td>300ml</td>
+            <td>99元</td>
+            <!-- 加id="price300"，JS能精准找到这个位置 -->
+            <td id="price300">--</td>
+            <td>100件</td>
+        </tr>
+        <tr>
+            <td>500ml</td>
+            <td>119元</td>
+            <!-- 加id="price500" -->
+            <td id="price500">--</td>
+            <td>80件</td>
+        </tr>
+    </table>
+    <p><a href="index.html">返回小店首页</a></p>
+    <a href="index.html"><img src="images/1.jpg" alt="返回首页" width="100"></a>
+<p style="text-align:center; margin-top:40px; color:#999;"></p>
+ <footer>© 2026 我的网购小店 - 所有商品均为正品</footer>
+ <script>
+        // 1. 定义变量：存储商品原价和折扣率（JS里用let定义变量）
+        let originalPrice300 = 99; // 300ml水杯原价
+        let originalPrice500 = 119; // 500ml水杯原价
+        let discount = 0.8; // 9折优惠（0.9就是90%）
+
+        // 2. JS计算折扣价：原价 × 折扣率
+        let discountPrice300 = originalPrice300 * discount;
+        let discountPrice500 = originalPrice500 * discount;
+
+        // 3. 把计算结果显示到页面上（核心：通过id找到元素，修改内容）
+        // toFixed(0) 表示保留0位小数，避免出现89.1这样的小数价格
+        document.getElementById("price300").innerText = discountPrice300.toFixed(0) + "元";
+        document.getElementById("price500").innerText = discountPrice500.toFixed(0) + "元";
+
+        // 4. 可选：在浏览器控制台打印结果，方便调试（按F12能看到）
+        console.log("300ml水杯折扣价：", discountPrice300);
+        console.log("500ml水杯折扣价：", discountPrice500);
+    </script>
+</body>
+</html>

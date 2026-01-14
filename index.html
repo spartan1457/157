@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="食品级防摔保温水杯，限时秒杀9折，库存有限！">
+    <meta name="keywords" content="保温杯,水杯,限时秒杀,网购小店">
+    <title>我的网购小店 - 限时秒杀保温水杯</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            margin: 20px auto;
+            max-width: 800px;
+            line-height: 1.8;
+            padding: 0 20px;
+            background-color: #f9f9f9; /* 页面背景色，更护眼 */
+        }
+        h1 {
+            color: #e63946;
+            text-align: center;
+            border-bottom: 2px solid #e63946;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        h3 {
+            color: #1d3557;
+            margin-top: 30px;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        a {
+            display: block;
+            text-align: center;
+            margin: 0 auto 20px;
+            transition: transform 0.3s; /* 图片 hover 动画 */
+        }
+        a:hover {
+            transform: scale(1.02); /* 鼠标移上图片放大一点 */
+        }
+        img {
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            max-width: 100%;
+            height: auto;
+        }
+        ul {
+            padding-left: 25px;
+            margin: 10px 0;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            background-color: white; /* 表格背景白，更清晰 */
+            border-radius: 8px;
+            overflow: hidden; /* 圆角生效 */
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+        form {
+            max-width: 400px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        form p {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+        input[type="text"], 
+        input[type="tel"], 
+        textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+        input[type="submit"] {
+            background-color: #e63946;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 4px;
+            display: block;
+            margin: 0 auto;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        input[type="submit"]:hover {
+            background-color: #d62828;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #999;
+            font-size: 14px;
+        }
+        .cart {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #e63946;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .cart-count {
+            background-color: white;
+            color: #e63946;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: inline-block;
+            text-align: center;
+            line-height: 20px;
+            margin-left: 5px;
+        }
+        .add-cart-btn {
+            background-color: #2a9d8f;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .add-cart-btn:hover {
+            background-color: #21867a;
+        }
+        .add-cart-btn.clicked {
+            background-color: #90ee90;
+        }
+        .add-cart-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        .clear-cart-btn {
+            background-color: #999;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: background-color 0.3s;
+        }
+        .clear-cart-btn:hover {
+            background-color: #777;
+        }
+        .discount-tip {
+            color: #e63946;
+            text-align: center;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .seckill-box {
+            background-color: #fef2f2;
+            border: 2px solid #e63946;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .seckill-title {
+            color: #e63946;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .countdown {
+            font-size: 20px;
+            font-weight: bold;
+            color: #e63946;
+        }
+        .countdown span {
+            background-color: #e63946;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            margin: 0 3px;
+        }
+        .seckill-end {
+            color: #999;
+            font-size: 16px;
+            display: none;
+        }
+        /* 新增：回到顶部按钮 */
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #e63946;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            cursor: pointer;
+            z-index: 999;
+            display: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .back-to-top:hover {
+            background-color: #d62828;
+        }
+        @media (max-width: 768px) {
+            body {
+                margin: 10px auto;
+                padding: 0 15px;
+            }
+            table, form {
+                max-width: 100%;
+            }
+            th, td {
+                padding: 6px 4px;
+                font-size: 14px;
+            }
+            input[type="submit"] {
+                width: 100%;
+                padding: 10px 0;
+            }
+            .cart {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+            .countdown {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cart">
+        购物车
+        <span class="cart-count" id="cartCount">0</span>
+        <button class="clear-cart-btn" onclick="clearCart()">清空</button>
+    </div>
+
+    <h1>欢迎来到我的网购小店</h1>
+    <p>这是我做的第一个网页！</p>
+
+    <div class="seckill-box">
+        <div class="seckill-title">限时秒杀 · 9折特惠</div>
+        <div class="countdown" id="countdown">
+            距离秒杀结束还有：
+            <span id="hours">00</span> : 
+            <span id="minutes">00</span> : 
+            <span id="seconds">00</span>
+        </div>
+        <div class="seckill-end" id="seckillEnd">秒杀已结束，恢复原价～</div>
+    </div>
+
+    <p class="discount-tip" id="discountTip">限时9折优惠！原价直降，库存有限～</p>
+    <a href="detail.html">
+        <img src="images/1.jpg" alt="食品级防摔保温水杯 500ml" width="300">
+    </a>
+    <h3>水杯卖点</h3>
+    <ul>
+        <li>食品级材质，安全无异味</li>
+        <li>防摔耐摔，适合日常使用</li>
+        <li>保温8小时，冬天喝热水</li>
+    </ul>
+    <h3>规格与价格</h3>
+    <table border="1" cellpadding="10" width="400">
+        <tr>
+            <th>容量</th>
+            <th>原价</th>
+            <th>折扣价</th>
+            <th>库存</th>
+            <th>操作</th>
+        </tr>
+        <tr>
+            <td>300ml</td>
+            <td>99元</td>
+            <td id="price300">--</td>
+            <td id="stock300">100件</td>
+            <td><button class="add-cart-btn" id="btn300" onclick="addToCart(300)">加入购物车</button></td>
+        </tr>
+        <tr>
+            <td>500ml</td>
+            <td>119元</td>
+            <td id="price500">--</td>
+            <td id="stock500">80件</td>
+            <td><button class="add-cart-btn" id="btn500" onclick="addToCart(500)">加入购物车</button></td>
+        </tr>
+    </table>
+
+    <h3>商品咨询留言</h3>
+    <form id="messageForm" onsubmit="return checkForm()">
+        <p>姓名：<input type="text" id="username" placeholder="请输入你的姓名"></p>
+        <p>手机号：<input type="tel" id="phone" placeholder="请输入11位手机号，方便联系"></p>
+        <p>想咨询的问题：<br>
+           <textarea rows="4" cols="30" id="message" placeholder="比如：500ml水杯有粉色吗？发货需要几天？"></textarea>
+        </p>
+        <p><input type="submit" value="提交留言"></p>
+    </form>
+
+    <!-- 新增：回到顶部按钮 -->
+    <div class="back-to-top" id="backToTop" onclick="backToTop()">↑</div>
+
+    <footer>© 2026 我的网购小店 - 所有商品均为正品</footer>
+
+    <script>
+        // 全局变量
+        let cartNumber = 0;
+        let discount = 0.9;
+        let countdownTimer = null;
+
+        // 1. 折扣价计算
+        function calculateDiscountPrice() {
+            let originalPrice300 = 99;
+            let originalPrice500 = 119;
+            let discountPrice300 = Math.round(originalPrice300 * discount);
+            let discountPrice500 = Math.round(originalPrice500 * discount);
+            
+            document.getElementById("price300").innerText = discountPrice300 + "元";
+            document.getElementById("price500").innerText = discountPrice500 + "元";
+        }
+
+        // 2. 秒杀倒计时
+        function startCountdown() {
+            let endTime = new Date(new Date().getTime() + 1 * 60 * 60 * 1000); 
+            countdownTimer = setInterval(function() {
+                let nowTime = new Date().getTime();
+                let remainingTime = endTime - nowTime;
+
+                if (remainingTime <= 0) {
+                    clearInterval(countdownTimer);
+                    document.getElementById("countdown").style.display = "none";
+                    document.getElementById("seckillEnd").style.display = "block";
+                    document.getElementById("discountTip").style.display = "none";
+                    document.getElementById("price300").innerText = "99元";
+                    document.getElementById("price500").innerText = "119元";
+                    return;
+                }
+
+                let hours = Math.floor(remainingTime / (1000 * 60 * 60));
+                let minutes = Math.floor((remainingTime % (1000 * 60 * 60)) / (1000 * 60));
+                let seconds = Math.floor((remainingTime % (1000 * 60)) / 1000);
+
+                hours = hours < 10 ? "0" + hours : hours;
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                document.getElementById("hours").innerText = hours;
+                document.getElementById("minutes").innerText = minutes;
+                document.getElementById("seconds").innerText = seconds;
+            }, 1000);
+        }
+
+        // 3. 库存检查
+        function checkStock(size) {
+            let stockText = document.getElementById("stock" + size).innerText;
+            let stockNum = parseInt(stockText.replace(/[^\d]/g, "")); 
+            let btn = document.getElementById("btn" + size);
+
+            if (stockNum <= 0) {
+                btn.disabled = true;
+                btn.innerText = "库存不足";
+            } else {
+                btn.disabled = false;
+                btn.innerText = "加入购物车";
+            }
+        }
+
+        // 4. 加入购物车
+        function addToCart(size) {
+            let stockText = document.getElementById("stock" + size).innerText;
+            let stockNum = parseInt(stockText.replace(/[^\d]/g, ""));
+            let btn = document.getElementById("btn" + size);
+            let sizeText = size + "ml";
+
+            if (stockNum <= 0) {
+                alert(sizeText + "水杯库存不足！");
+                return;
+            }
+
+            btn.classList.add("clicked");
+            setTimeout(() => {
+                btn.classList.remove("clicked");
+            }, 1000);
+
+            cartNumber++;
+            document.getElementById("cartCount").innerText = cartNumber;
+
+            stockNum--;
+            document.getElementById("stock" + size).innerText = stockNum + "件";
+
+            checkStock(size);
+
+            alert("已将" + sizeText + "水杯加入购物车！当前购物车数量：" + cartNumber);
+        }
+
+        // 5. 清空购物车
+        function clearCart() {
+            cartNumber = 0;
+            document.getElementById("cartCount").innerText = "0";
+            alert("购物车已清空！");
+        }
+
+        // 6. 表单验证
+        function checkForm() {
+            let username = document.getElementById("username").value.trim();
+            let phone = document.getElementById("phone").value.trim();
+            let message = document.getElementById("message").value.trim();
+
+            if (username === "") {
+                alert("请输入你的姓名！");
+                return false;
+            }
+            let phoneReg = /^1[3-9]\d{9}$/;
+            if (phone === "") {
+                alert("请输入你的手机号！");
+                return false;
+            }
+            if (!phoneReg.test(phone)) {
+                alert("请输入正确的11位手机号！（以1开头，仅含数字）");
+                return false;
+            }
+            if (message === "") {
+                alert("请输入你想咨询的问题！");
+                return false;
+            }
+            alert("留言提交成功！我们会尽快联系你～");
+            document.getElementById("username").value = "";
+            document.getElementById("phone").value = "";
+            document.getElementById("message").value = "";
+            return false;
+        }
+
+        // 新增：回到顶部功能
+        function backToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth" // 平滑滚动，不是瞬间跳回
+            });
+        }
+
+        // 监听滚动，显示/隐藏回到顶部按钮
+        window.addEventListener("scroll", function() {
+            let backToTop = document.getElementById("backToTop");
+            if (window.scrollY > 300) {
+                backToTop.style.display = "block";
+            } else {
+                backToTop.style.display = "none";
+            }
+        });
+
+        // 页面加载初始化
+        window.addEventListener('DOMContentLoaded', function() {
+            calculateDiscountPrice();
+            checkStock(300);
+            checkStock(500);
+            startCountdown();
+        });
+    </script>
+</body>
+</html>

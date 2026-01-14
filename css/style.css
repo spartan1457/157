@@ -1,0 +1,141 @@
+    <style>
+        /* 以下是你第八天写的所有CSS代码，完全保留，不用改！ */
+       {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ★ 优化：详情页返回图片的样式（避免和首页图片冲突） */
+.detail-back-img {
+    width: 100px;
+    border-radius: 4px;
+    box-shadow: none; /* 详情页小图不用阴影 */
+    margin: 10px 0;
+}
+
+/* 优化：页脚文字样式统一 */
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    color: #999;
+    font-size: 14px;
+}
+        body {
+            font-family: "微软雅黑", sans-serif;
+            margin: 20px auto;
+            max-width: 800px;
+            line-height: 1.6;
+            padding: 0 20px;
+        }
+        h1 {
+            color: #e63946;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        h3 {
+            color: #1d3557;
+            margin-top: 30px;
+            margin-bottom: 10px;
+        }
+        a {
+            display: block;
+            text-align: center;
+            margin: 0 auto 20px;
+        }
+        img {
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #f8f9fa;
+        }
+        form {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        form p {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+        input[type="text"], 
+        input[type="tel"], 
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 5px;
+            padding: 6px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        input[type="submit"] {
+            background-color: #e63946;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            cursor: pointer;
+            border-radius: 4px;
+            display: block;
+            margin: 0 auto;
+        }
+        input[type="submit"]:hover {
+            background-color: #d62828;
+        }
+
+        /* #################### 新增：响应式媒体查询 #################### */
+        /* 当屏幕宽度 ≤ 768px（手机屏）时，应用以下样式 */
+        @media (max-width: 768px) {
+            /* 1. 手机上页面上下间距变小，更适配小屏 */
+            body {
+                margin: 10px auto;
+                padding: 0 15px;
+            }
+
+            /* 2. 手机上商品图片自动缩小，不超出屏幕 */
+            img {
+                width: 100%; /* 图片宽度占满屏幕 */
+                max-width: 300px; /* 但最大不超过300px，避免太大 */
+                height: auto; /* 高度自动，保持图片比例，不拉伸变形 */
+            }
+
+            /* 3. 手机上表格/表单占满屏幕宽度，不用左右留白 */
+            table, form {
+                max-width: 100%; /* 去掉最大宽度限制，占满屏幕 */
+            }
+
+            /* 4. 手机上表格文字变小一点，避免挤在一起 */
+            th, td {
+                padding: 6px 4px;
+                font-size: 14px;
+            }
+
+            /* 5. 手机上提交按钮宽度占满，更易点击 */
+            input[type="submit"] {
+                width: 100%;
+                padding: 10px 0;
+            }
+        }
+    </style>
